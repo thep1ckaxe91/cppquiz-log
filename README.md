@@ -6,11 +6,11 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 
 | Metric | Count |
 | --- | ---: |
-| Total Logged | 2 |
-| Open | 2 |
+| Total Logged | 3 |
+| Open | 3 |
 | 1x Pass | 0 |
 | Cleared | 0 |
-| Due Today (2026-11-27) | 0 |
+| Due Today (2026-11-28) | 0 |
 
 ## Difficulty 3
 
@@ -24,6 +24,7 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 | --- | --- | --- | ---: | --- |
 | [#0224](questions/0224.md) | inheritance | open | 2 | 2026-12-04 |
 | [#0286](questions/0286.md) | implicit-casting, auto-type-deduction, overflow-ub | open | 1 | 2026-12-04 |
+| [#0339](questions/0339.md) | concurrency, future, promise | open | 1 | 2026-12-05 |
 
 ## Difficulty 1
 
