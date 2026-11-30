@@ -6,17 +6,17 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 
 | Metric | Count |
 | --- | ---: |
-| Total Logged | 5 |
-| Open | 5 |
+| Total Logged | 6 |
+| Open | 6 |
 | 1x Pass | 0 |
 | Cleared | 0 |
-| Due Today (2026-11-29) | 0 |
+| Due Today (2026-11-30) | 0 |
 
 ## Difficulty 3
 
 | ID | Category | Status | Misses | Retest Date |
 | --- | --- | --- | ---: | --- |
-| _None_ | | | | |
+| [#0228](questions/0228.md) | template | open | 1 | 2026-12-07 |
 
 ## Difficulty 2
 
