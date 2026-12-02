@@ -6,11 +6,11 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 
 | Metric | Count |
 | --- | ---: |
-| Total Logged | 6 |
-| Open | 6 |
+| Total Logged | 7 |
+| Open | 7 |
 | 1x Pass | 0 |
 | Cleared | 0 |
-| Due Today (2026-11-30) | 0 |
+| Due Today (2026-12-02) | 0 |
 
 ## Difficulty 3
 
@@ -22,6 +22,7 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 
 | ID | Category | Status | Misses | Retest Date |
 | --- | --- | --- | ---: | --- |
+| [#0133](questions/0133.md) | initialization, inheritance, virtual-inheritance, constructor | open | 1 | 2026-12-09 |
 | [#0224](questions/0224.md) | inheritance | open | 2 | 2026-12-04 |
 | [#0264](questions/0264.md) | initialization, scope | open | 1 | 2026-12-06 |
 | [#0284](questions/0284.md) | string, oob-access | open | 1 | 2026-12-06 |
