@@ -6,8 +6,8 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 
 | Metric | Count |
 | --- | ---: |
-| Total Logged | 8 |
-| Open | 8 |
+| Total Logged | 9 |
+| Open | 9 |
 | 1x Pass | 0 |
 | Cleared | 0 |
 | Due Today (2026-12-04) | 2 |
@@ -34,4 +34,4 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 
 | ID | Category | Status | Misses | Retest Date |
 | --- | --- | --- | ---: | --- |
-| _None_ | | | | |
+| [#0008](questions/0008.md) | slicing, inheritance, virtual | open | 1 | 2026-12-11 |
