@@ -216,8 +216,39 @@ def _format_yaml_string(value: str) -> str:
     return value
 
 
-def _parse_yaml_scalar(raw: str) -> str:
+def _strip_yaml_inline_comment(raw: str) -> str:
+    """Strip a trailing YAML inline comment (# preceded by whitespace) outside quotes."""
     val = raw.strip()
+    if not val:
+        return ""
+    if val[0] == '"':
+        i = 1
+        while i < len(val):
+            if val[i] == "\\" and i + 1 < len(val):
+                i += 2
+                continue
+            if val[i] == '"':
+                return val[: i + 1]
+            i += 1
+        return val
+    if val[0] == "'":
+        i = 1
+        while i < len(val):
+            if val[i] == "'":
+                if i + 1 < len(val) and val[i + 1] == "'":
+                    i += 2
+                    continue
+                return val[: i + 1]
+            i += 1
+        return val
+    for i, ch in enumerate(val):
+        if ch == "#" and (i == 0 or val[i - 1].isspace()):
+            return val[:i].rstrip()
+    return val
+
+
+def _parse_yaml_scalar(raw: str) -> str:
+    val = _strip_yaml_inline_comment(raw)
     if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
         inner = val[1:-1]
         return inner.replace('\\n', "\n").replace('\\"', '"').replace("\\\\", "\\")
@@ -227,18 +258,18 @@ def _parse_yaml_scalar(raw: str) -> str:
 
 
 def serialize_frontmatter(meta: QuestionMeta) -> str:
-    diff_str = "" if meta.difficulty is None else str(meta.difficulty)
+    diff_val = str(meta.difficulty) if meta.difficulty is not None else '""'
     lines = [
         "---",
-        f"id: {meta.id}",
-        f"url: {meta.url}",
-        f"difficulty: {diff_str}" if diff_str else 'difficulty: ""',
-        f"category: {_format_yaml_string(meta.category)}",
-        f"std_ref: {_format_yaml_string(meta.std_ref)}",
-        f"status: {meta.status}",
-        f"miss_count: {meta.miss_count}",
-        f"logged_date: {_format_yaml_string(meta.logged_date)}",
-        f"retest_date: {_format_yaml_string(meta.retest_date)}",
+        f"id: {meta.id}  # auto: DO NOT EDIT (cppquiz.org question ID)",
+        f"url: {meta.url}  # auto: DO NOT EDIT (source URL)",
+        f"difficulty: {diff_val}  # 1 (easy) | 2 (medium) | 3 (hard)",
+        f"category: {_format_yaml_string(meta.category)}  # topic slug, e.g. template-instantiation, value-categories, ub",
+        f"std_ref: {_format_yaml_string(meta.std_ref)}  # C++23 std ref(s), comma-separated in quotes, e.g. \"[temp.expl.spec]/5, [over.match.best]/2\"",
+        f"status: {meta.status}  # auto: DO NOT EDIT (managed automatically: open -> pass_1 -> cleared)",
+        f"miss_count: {meta.miss_count}  # auto: DO NOT EDIT (managed automatically)",
+        f"logged_date: {_format_yaml_string(meta.logged_date)}  # auto: DO NOT EDIT (first logged YYYY-MM-DD)",
+        f"retest_date: {_format_yaml_string(meta.retest_date)}  # auto: DO NOT EDIT (managed automatically)",
         "---",
     ]
     return "\n".join(lines)

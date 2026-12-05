@@ -89,6 +89,41 @@ class TestFrontmatterAndMarkdown(unittest.TestCase):
 
         self.assertEqual(parsed.meta, meta)
         self.assertEqual(quiz.serialize_question_doc(parsed), rendered)
+        self.assertIn("# auto: DO NOT EDIT (managed automatically: open -> pass_1 -> cleared)", rendered)
+        self.assertIn('"[temp.expl.spec]/5, [over.match.best]/2"', rendered)
+
+    def test_frontmatter_multi_std_ref_round_trip(self) -> None:
+        meta = quiz.QuestionMeta(
+            id=1,
+            url="https://cppquiz.org/quiz/question/1",
+            difficulty=2,
+            category="templates",
+            std_ref="[temp.expl.spec]/5, [over.match.best]/2",
+            status="open",
+            miss_count=1,
+            logged_date="2026-11-27",
+            retest_date="2026-12-04",
+        )
+        rendered = quiz.render_new_question(meta, "int main() {}")
+        parsed = quiz.parse_question_markdown(rendered)
+        self.assertEqual(parsed.meta, meta)
+        self.assertEqual(quiz.serialize_question_doc(parsed), rendered)
+
+    def test_frontmatter_preserves_hash_inside_quoted_values(self) -> None:
+        meta = quiz.QuestionMeta(
+            id=42,
+            url="https://cppquiz.org/quiz/question/42",
+            difficulty=3,
+            category="preprocessor#macro",
+            std_ref="[cpp.replace]#2",
+            status="open",
+            miss_count=1,
+            logged_date="2026-11-27",
+            retest_date="2026-12-04",
+        )
+        rendered = quiz.render_new_question(meta, "int main() {}")
+        parsed = quiz.parse_question_markdown(rendered)
+        self.assertEqual(parsed.meta, meta)
 
     def test_extract_sections_isolates_prompt_and_reveal(self) -> None:
         body = (

@@ -10,7 +10,7 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 | Open | 10 |
 | 1x Pass | 0 |
 | Cleared | 0 |
-| Due Today (2026-12-06) | 5 |
+| Due Today (2026-12-06) | 4 |
 
 ## Difficulty 3
 
@@ -24,7 +24,7 @@ Git-backed spaced-repetition log for failed C++23 questions from [cppquiz.org](h
 | --- | --- | --- | ---: | --- |
 | [#0133](questions/0133.md) | initialization, inheritance, virtual-inheritance, constructor | open | 1 | 2026-12-09 |
 | [#0185](questions/0185.md) | template, cv-qualifier | open | 1 | 2026-12-13 |
-| [#0224](questions/0224.md) | inheritance | open | 2 | 2026-12-04 |
+| [#0224](questions/0224.md) | inheritance | open | 3 | 2026-12-13 |
 | [#0264](questions/0264.md) | initialization, scope | open | 1 | 2026-12-06 |
 | [#0284](questions/0284.md) | string, oob-access | open | 1 | 2026-12-06 |
 | [#0286](questions/0286.md) | implicit-casting, auto-type-deduction, overflow-ub | open | 1 | 2026-12-04 |
